@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: inventory-deployment
+  namespace: microservices-demo
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: inventory
+
+  template:
+    metadata:
+      labels:
+        app: inventory
+
+    spec:
+      containers:
+      - name: inventory
+
+        image: amithreddy06/inventory-service:v1
+
+        ports:
+        - containerPort: 8001

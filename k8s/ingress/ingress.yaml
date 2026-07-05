@@ -1,0 +1,55 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+
+metadata:
+  name: microservices-ingress
+  namespace: microservices-demo
+
+spec:
+
+  ingressClassName: nginx
+
+  rules:
+
+  - host: kubecart.local
+
+    http:
+
+      paths:
+
+      - path: /users
+        pathType: Prefix
+ 
+
+        backend:
+          service:
+            name: user-service
+            port:
+              number: 8000
+
+      - path: /products
+        pathType: Prefix
+
+        backend:
+          service:
+            name: inventory-service
+            port:
+              number: 8001
+
+      - path: /payments
+        pathType: Prefix
+
+        backend:
+          service:
+            name: payment-service
+            port:
+              number: 8002
+
+      - path: /orders
+        pathType: Prefix
+
+        backend:
+          service:
+            name: order-service
+            port:
+              number: 8003

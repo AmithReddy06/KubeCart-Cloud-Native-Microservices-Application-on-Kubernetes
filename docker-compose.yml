@@ -1,0 +1,40 @@
+
+services:
+
+  user-service:
+    build: ./user-service
+    ports:
+      - "8000:8000"
+    volumes:
+      - user-data:/app/data
+
+  inventory-service:
+    build: ./inventory-service
+    ports:
+      - "8001:8001"
+    volumes:
+      - inventory-data:/app/data
+
+  payment-service:
+    build: ./payment-service
+    ports:
+      - "8002:8002"
+    volumes:
+      - payment-data:/app/data
+
+  order-service:
+    build: ./order-service
+    ports:
+      - "8003:8003"
+    volumes:
+      - order-data:/app/data
+
+volumes:
+
+  user-data:
+
+  inventory-data:
+
+  payment-data:
+
+  order-data:
